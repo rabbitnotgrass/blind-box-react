@@ -35,10 +35,6 @@ export function CollectionPanel({ cards, total, onShowProbability }: CollectionP
           <span className="hidden-label">隐藏</span>
         </div>
       </div>
-      <div className="collection-progress">
-        <div className="progress-track"><span style={{ width: `${progress}%` }} /></div>
-        <span>{cards.length} / {total} COLLECTED</span>
-      </div>
     </section>
   )
 }
