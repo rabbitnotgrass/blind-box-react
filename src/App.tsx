@@ -8,45 +8,75 @@ import './App.css'
 function App() {
   const [inventory, setInventory] = useState<StarCard[]>([])
   const [activeCard, setActiveCard] = useState<StarCard | null>(null)
-  const totalPacks = 6
-  const collected = Math.min(inventory.length, totalPacks)
+  const [showProbability, setShowProbability] = useState(false)
+  const [notice, setNotice] = useState('')
+  const totalCards = 7
+  const collected = inventory.length
 
-  const openPack = useCallback(() => {
+  const openPack = useCallback((_packNumber: number) => {
     const card = STAR_CARDS[Math.floor(Math.random() * STAR_CARDS.length)]
     setActiveCard(card)
   }, [])
 
   const closeModal = useCallback(() => setActiveCard(null), [])
   const collectCard = useCallback((card: StarCard) => {
-    setInventory((current) => [card, ...current])
+    setInventory((current) => current.some((item) => item.id === card.id) ? current : [card, ...current])
   }, [])
+
+  const showSeriesNotice = () => {
+    setNotice('当前展示的是「花境精灵」系列')
+    window.setTimeout(() => setNotice(''), 2200)
+  }
+
+  const scrollToCollection = () => {
+    document.getElementById('collection-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
 
   return (
     <main className="astra-page">
       <div className="astra-shell">
-        <header className="site-header">
-          <a className="brand" href="#" aria-label="ASTRA 首页"><span>✧</span> ASTRA</a>
-          <div className="header-collection"><span>✦</span><span>星愿收藏</span><strong>{collected} / {totalPacks}</strong></div>
+        <header className="activity-heading">
+          <h1><span className="title-spark">◆</span>#冬日奇想 抽个盲盒<span className="title-spark">◆</span></h1>
+          <p>选一盒，拆开看看</p>
         </header>
 
-        <section className="selection-section">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">MYSTIC COLLECTION</span>
-              <h1>选择一个星愿盲盒</h1>
-            </div>
-            <div className="opened-count"><span>本轮已开启</span><strong>{inventory.length}<i> / {totalPacks}</i></strong></div>
+        <nav className="series-toolbar" aria-label="盲盒系列">
+          <div className="series-current">
+            <img src={STAR_CARDS[5].image} alt="" />
+            <strong>花境精灵</strong>
           </div>
+          <button className="series-switch" type="button" onClick={showSeriesNotice}>
+            <span aria-hidden="true">▣</span> 换系列
+          </button>
+          <button className="showcase-button" type="button" onClick={scrollToCollection}>我的展柜</button>
+        </nav>
+
+        <section className="pack-showcase" aria-label="选择一个盲盒">
           <PackGrid onOpen={openPack} />
-          <div className="main-progress">
-            <div className="progress-track"><span style={{ width: `${(collected / totalPacks) * 100}%` }} /></div>
-            <span>{collected} / {totalPacks} COLLECTED</span>
-          </div>
         </section>
 
-        <CollectionPanel cards={inventory} total={totalPacks} />
-        <footer className="site-footer">FOLLOW THE STARS · FIND YOUR MAGIC</footer>
+        <CollectionPanel cards={inventory} total={totalCards} onShowProbability={() => setShowProbability(true)} />
+
+        <p className="collection-caption">6 款常规 · 1 款隐藏</p>
       </div>
+
+      {notice && <div className="astra-toast" role="status">{notice}</div>}
+
+      {showProbability && (
+        <div className="info-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setShowProbability(false)
+        }}>
+          <section className="probability-dialog" role="dialog" aria-modal="true" aria-labelledby="probability-title">
+            <button className="info-close" type="button" onClick={() => setShowProbability(false)} aria-label="关闭">×</button>
+            <span className="dialog-kicker">COLLECTION GUIDE</span>
+            <h2 id="probability-title">升星与概率</h2>
+            <p>花境精灵系列共 7 款角色，包含 6 款常规款与 1 款隐藏款。</p>
+            <p>收集不同角色可点亮对应图鉴。具体抽取概率以活动实际规则为准。</p>
+            <button className="dialog-confirm" type="button" onClick={() => setShowProbability(false)}>知道了</button>
+          </section>
+        </div>
+      )}
+
       {activeCard && <OpeningModal card={activeCard} onClose={closeModal} onCollected={collectCard} />}
     </main>
   )
