@@ -11,8 +11,6 @@ const rarityLabels = ['S', 'R', 'R', 'A', 'R', 'A']
 
 export function CollectionPanel({ cards, total, onShowProbability }: CollectionPanelProps) {
   const collectedIds = new Set(cards.map((card) => card.id))
-  const progress = Math.min((cards.length / total) * 100, 100)
-
   return (
     <section className="collection-panel" id="collection-panel" aria-label="我的星愿图鉴">
       <div className="collection-heading">
