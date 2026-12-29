@@ -66,4 +66,51 @@
 .rarity-sr{background:linear-gradient(120deg,#b7efff,#8ec7f7);color:#17334c}
 .rarity-r{background:#e5dcff;color:#392b58}
 .rarity-sss{min-width:30px;background:linear-gradient(118deg,#fff0ad,#f4a8df 48%,#9ceafa);color:#40192b;text-shadow:0 1px 0 #fff8}
-.hidden-thumb.is-collected img{filter:none}
+
+/* Locked SSS thumbnail — silhouette, gradient rarity tag and hidden caption */
+.hidden-thumb{
+  background:linear-gradient(155deg,#342b50 0%,#29233f 58%,#211d37 100%);
+  border:1px solid rgba(205,190,239,.2);
+  box-shadow:inset 0 0 12px rgba(166,143,220,.12);
+}
+.hidden-thumb img{
+  position:absolute;
+  inset:1px 0 auto;
+  width:100%;
+  height:76%;
+  padding:3px 3px 0;
+  box-sizing:border-box;
+  object-fit:contain;
+  object-position:center top;
+  filter:grayscale(1) brightness(0) invert(78%) sepia(13%) saturate(640%) hue-rotate(205deg) brightness(105%) contrast(88%);
+  opacity:.9;
+}
+.hidden-thumb .rarity-badge{
+  top:0;
+  right:0;
+  z-index:2;
+  min-width:30px;
+  height:16px;
+  padding:0 3px;
+  border-radius:0 4px 0 4px;
+  background:linear-gradient(118deg,#ffe5ad 5%,#f7b0d5 48%,#a7e8f6 100%);
+  color:#40192b;
+  font-size:10px;
+  letter-spacing:-.04em;
+}
+.hidden-label{
+  position:absolute;
+  right:0;
+  bottom:2px;
+  left:0;
+  z-index:2;
+  padding:0;
+  background:transparent;
+  color:#ffe6a2;
+  text-align:center;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-shadow:0 1px 5px rgba(255,220,160,.25);
+}
+
