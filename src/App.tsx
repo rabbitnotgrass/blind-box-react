@@ -11,7 +11,6 @@ function App() {
   const [showProbability, setShowProbability] = useState(false)
   const [notice, setNotice] = useState('')
   const totalCards = 7
-  const collected = inventory.length
 
   const openPack = useCallback((_packNumber: number) => {
     const card = STAR_CARDS[Math.floor(Math.random() * STAR_CARDS.length)]
