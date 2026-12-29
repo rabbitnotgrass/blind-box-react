@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { CollectionPanel } from './components/CollectionPanel'
 import { OpeningModal } from './components/OpeningModal'
 import { PackGrid } from './components/PackGrid'
-import { STAR_CARDS, type StarCard } from './data/cards'
+import { STAR_CARDS, type StarCard, BOX_IMAGE } from './data/cards'
 import './App.css'
 
 function App() {
@@ -40,13 +40,15 @@ function App() {
         </header>
 
         <nav className="series-toolbar" aria-label="盲盒系列">
-          <div className="series-current">
-            <img src={STAR_CARDS[5].image} alt="" />
-            <strong>花境精灵</strong>
+          <div className="series-group">
+            <div className="series-current">
+              <img src={BOX_IMAGE} alt="" />
+              <strong>花境精灵</strong>
+            </div>
+            <button className="series-switch" type="button" onClick={showSeriesNotice}>
+              <span aria-hidden="true">▣</span> 换系列
+            </button>
           </div>
-          <button className="series-switch" type="button" onClick={showSeriesNotice}>
-            <span aria-hidden="true">▣</span> 换系列
-          </button>
           <button className="showcase-button" type="button" onClick={scrollToCollection}>我的展柜</button>
         </nav>
 

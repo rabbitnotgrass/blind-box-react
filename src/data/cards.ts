@@ -6,13 +6,16 @@ import sunFoxImage from '../assets/sun-fox.jpg'
 import moonBunnyImage from '../assets/moon-bunny.jpg'
 import oceanTurtleImage from '../assets/ocean-turtle.jpg'
 import blossomFawnImage from '../assets/blossom-fawn.jpg'
+import sssTestImage from '../assets/sss-test.png'
+
+
 
 export interface StarCard {
   id: string
   name: string
   description: string
   image: string
-  rarity: 'SSR' | 'SR' | 'R'
+  rarity: 'SSR' | 'SR' | 'R' | 'SSS'
 }
 
 export const BOX_IMAGE = boxImage
@@ -25,4 +28,5 @@ export const STAR_CARDS: StarCard[] = [
   { id: 'moon-bunny', name: '月兔兔', description: '月光替你收藏小小心愿', image: moonBunnyImage, rarity: 'R' },
   { id: 'ocean-turtle', name: '海蓝龟', description: '慢一点，也会抵达星辰', image: oceanTurtleImage, rarity: 'SR' },
   { id: 'blossom-fawn', name: '樱花鹿', description: '愿你永远拥有柔软春天', image: blossomFawnImage, rarity: 'R' },
+  { id: 'sss-test', name: '樱花鹿', description: '愿你永远拥有柔软春天', image: sssTestImage, rarity: 'SSS' },
 ]
