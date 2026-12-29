@@ -61,6 +61,9 @@
 
 @media(max-width:480px){.opening-stage{min-height:76svh;padding-top:42px}.revealed-box{height:min(43svh,330px)}.reveal-card{width:min(68vw,250px)}.result-copy h2{font-size:23px}.action-button{padding:10px 15px}}
 
-/* SSS hidden character */
+/* Rarity badges */
+.rarity-ssr{background:linear-gradient(120deg,#ffe7a0,#f5bd63);color:#4b2b13}
+.rarity-sr{background:linear-gradient(120deg,#b7efff,#8ec7f7);color:#17334c}
+.rarity-r{background:#e5dcff;color:#392b58}
 .rarity-sss{min-width:30px;background:linear-gradient(118deg,#fff0ad,#f4a8df 48%,#9ceafa);color:#40192b;text-shadow:0 1px 0 #fff8}
 .hidden-thumb.is-collected img{filter:none}
