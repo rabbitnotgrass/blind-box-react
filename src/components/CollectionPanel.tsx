@@ -1,5 +1,5 @@
 import type { StarCard } from '../data/cards'
-import { CARD_BACK_IMAGE, STAR_CARDS } from '../data/cards'
+import { STAR_CARDS } from '../data/cards'
 
 interface CollectionPanelProps {
   cards: StarCard[]
@@ -29,22 +29,23 @@ export function CollectionPanel({ cards, total, onShowProbability }: CollectionP
         {STAR_CARDS.map((card) => {
           const isCollected = collectedIds.has(card.id)
           const isHiddenCard = card.rarity === 'SSS'
+          const isLockedHiddenCard = isHiddenCard && !isCollected
 
           return (
             <div
-              className={`collection-thumb ${isCollected ? 'is-collected' : ''} ${isHiddenCard && !isCollected ? 'hidden-thumb' : ''}`}
+              className={`collection-thumb ${isCollected ? 'is-collected' : ''} ${isLockedHiddenCard ? 'hidden-thumb' : ''}`}
               key={card.id}
               title={isCollected ? card.name : isHiddenCard ? '隐藏款' : card.name}
             >
               <img
-                src={isHiddenCard && !isCollected ? CARD_BACK_IMAGE : card.image}
-                alt={isCollected ? card.name : isHiddenCard ? '隐藏款，尚未收集' : '未收集角色'}
+                src={card.image}
+                alt={isCollected ? card.name : isLockedHiddenCard ? '隐藏款剪影，尚未收集' : '未收集角色'}
                 loading="lazy"
               />
               <span className={`rarity-badge rarity-${card.rarity.toLowerCase()}`}>
                 {rarityLabels[card.rarity]}
               </span>
-              {isHiddenCard && !isCollected && <span className="hidden-label">隐藏</span>}
+              {isLockedHiddenCard && <span className="hidden-label">隐藏</span>}
             </div>
           )
         })}
