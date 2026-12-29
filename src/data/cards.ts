@@ -28,5 +28,5 @@ export const STAR_CARDS: StarCard[] = [
   { id: 'moon-bunny', name: '月兔兔', description: '月光替你收藏小小心愿', image: moonBunnyImage, rarity: 'R' },
   { id: 'ocean-turtle', name: '海蓝龟', description: '慢一点，也会抵达星辰', image: oceanTurtleImage, rarity: 'SR' },
   { id: 'blossom-fawn', name: '樱花鹿', description: '愿你永远拥有柔软春天', image: blossomFawnImage, rarity: 'R' },
-  { id: 'sss-test', name: '樱花鹿', description: '愿你永远拥有柔软春天', image: sssTestImage, rarity: 'SSS' },
+  { id: 'sss-test', name: '星羽灵雀', description: '以星辉羽翼，守护每一个闪耀的愿望', image: sssTestImage, rarity: 'SSS' },
 ]
