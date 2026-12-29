@@ -2,7 +2,7 @@ import type { StarCard } from '../data/cards'
 import boxImage from '../assets/astra-box.webp'
 import cardBack from '../assets/card-back.webp'
 
-export type OpeningPhase = 'box' | 'card' | 'result'
+export type OpeningPhase = 'box' | 'box-exit' | 'card' | 'reveal' | 'result'
 
 interface OpeningModalProps {
   open: boolean
@@ -14,6 +14,8 @@ interface OpeningModalProps {
 
 export function OpeningModal({ open, phase, card, onClose, onShare }: OpeningModalProps) {
   if (!open) return null
+
+  const boxVisible = phase === 'box' || phase === 'box-exit'
 
   return (
     <div
@@ -28,16 +30,16 @@ export function OpeningModal({ open, phase, card, onClose, onShare }: OpeningMod
         <button className="modal-close" type="button" onClick={onClose} aria-label="关闭">×</button>
 
         <p className="opening-label">
-          {phase === 'box' ? '✦ 星愿正在降临 ✦' : phase === 'card' ? '✧ 命运为你翻开这一页 ✧' : `✦ ${card?.rarity ?? ''} · 星愿已降临 ✦`}
+          {boxVisible ? '✦ 星愿正在降临 ✦' : phase === 'result' ? `✦ ${card?.rarity ?? ''} · 星愿已降临 ✦` : '✧ 命运为你翻开这一页 ✧'}
         </p>
 
-        {phase === 'box' && (
-          <img className="box-reveal" src={boxImage} alt="ASTRA 星愿盲盒" />
+        {boxVisible && (
+          <img className={`box-reveal ${phase === 'box-exit' ? 'is-exiting' : ''}`} src={boxImage} alt="ASTRA 星愿盲盒" />
         )}
 
-        {phase !== 'box' && card && (
-          <div className={`card-perspective ${phase === 'result' ? 'is-visible' : ''}`}>
-            <div className={`card-flipper ${phase === 'result' ? 'is-flipped' : ''}`}>
+        {!boxVisible && card && (
+          <div className="card-perspective">
+            <div className={`card-flipper ${phase === 'reveal' || phase === 'result' ? 'is-flipped' : ''}`}>
               <div className="card-face card-back"><img src={cardBack} alt="卡牌背面" /></div>
               <div className="card-face card-front"><img src={card.image} alt={card.name} /></div>
             </div>
@@ -55,7 +57,9 @@ export function OpeningModal({ open, phase, card, onClose, onShare }: OpeningMod
             </div>
           </div>
         ) : (
-          <p className="opening-hint">{phase === 'box' ? '正在拆开你的专属星愿…' : '轻轻翻开，看看你的专属星愿'}</p>
+          <p className="opening-hint">
+            {boxVisible ? '正在拆开你的专属星愿…' : phase === 'card' ? '轻轻翻开，看看你的专属星愿' : ''}
+          </p>
         )}
       </section>
     </div>
