@@ -17,14 +17,6 @@ export function PackGrid({ onOpen }: PackGridProps) {
         >
           <span className="pack-art">
             <img src={BOX_IMAGE} alt="" loading="lazy" />
-            <span
-              className="pack-foil"
-              aria-hidden="true"
-              style={{
-                WebkitMaskImage: `url(${BOX_IMAGE})`,
-                maskImage: `url(${BOX_IMAGE})`,
-              }}
-            />
           </span>
         </button>
       ))}
