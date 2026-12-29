@@ -8,7 +8,6 @@ import './App.css'
 
 function App() {
   const [inventory, setInventory] = useState<StarCard[]>([])
-  const [usedPackIds, setUsedPackIds] = useState<number[]>([])
   const [modalOpen, setModalOpen] = useState(false)
   const [phase, setPhase] = useState<OpeningPhase>('box')
   const [currentCard, setCurrentCard] = useState<StarCard | null>(null)
@@ -26,18 +25,19 @@ function App() {
     setCurrentCard(null)
   }, [clearTimers])
 
-  const openPack = (packId: number) => {
-    if (modalOpen || usedPackIds.includes(packId)) return
+  const openPack = () => {
+    if (modalOpen) return
 
     const card = starCards[Math.floor(Math.random() * starCards.length)]
     setCurrentCard(card)
     setModalOpen(true)
     setPhase('box')
-    setUsedPackIds((current) => [...current, packId])
 
+    timers.current.push(window.setTimeout(() => setPhase('box-exit'), 1050))
     timers.current.push(window.setTimeout(() => setPhase('card'), 1450))
-    timers.current.push(window.setTimeout(() => setPhase('result'), 2300))
+    timers.current.push(window.setTimeout(() => setPhase('reveal'), 2300))
     timers.current.push(window.setTimeout(() => {
+      setPhase('result')
       setInventory((current) => [card, ...current])
     }, 3150))
   }
@@ -79,11 +79,12 @@ function App() {
   }, [modalOpen])
 
   const progress = Math.min((inventory.length / PACK_COUNT) * 100, 100)
+  const displayedCount = Math.min(inventory.length, PACK_COUNT)
 
   return (
     <main className="astra-page">
       <div className="astra-container">
-        <BrandHeader collected={inventory.length} total={PACK_COUNT} />
+        <BrandHeader collected={displayedCount} total={PACK_COUNT} />
 
         <section className="selection-section" aria-labelledby="selection-title">
           <div className="section-heading">
@@ -93,17 +94,17 @@ function App() {
             </div>
             <div className="opened-count">
               <span>本轮已开启</span>
-              <strong>{usedPackIds.length}<i> / {PACK_COUNT}</i></strong>
+              <strong>{displayedCount}<i> / {PACK_COUNT}</i></strong>
             </div>
           </div>
 
-          <PackGrid usedPackIds={usedPackIds} onOpen={openPack} />
+          <PackGrid onOpen={openPack} />
 
-          <div className="progress-row" aria-label={`已收集 ${inventory.length} 张`}>
+          <div className="progress-row" aria-label={`已收集 ${displayedCount} 张`}>
             <div className="progress-track">
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
-            <span>{inventory.length} / {PACK_COUNT} COLLECTED</span>
+            <span>{displayedCount} / {PACK_COUNT} COLLECTED</span>
           </div>
         </section>
 
