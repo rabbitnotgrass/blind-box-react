@@ -68,11 +68,10 @@ function App() {
       if (event.key === 'Escape' && modalOpen) closeModal()
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      clearTimers()
-    }
-  }, [modalOpen, closeModal, clearTimers])
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [modalOpen, closeModal])
+
+  useEffect(() => () => clearTimers(), [clearTimers])
 
   useEffect(() => {
     document.body.classList.toggle('modal-open', modalOpen)
