@@ -94,6 +94,7 @@ body.modal-open { overflow: hidden; }
 .modal-close { position: absolute; top: 0; right: 0; z-index: 5; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(255,255,255,.05); color: rgba(255,255,255,.75); font-size: 24px; cursor: pointer; }
 .opening-label { z-index: 1; margin: 0 0 20px; color: rgba(255,235,195,.85); font-size: 12px; letter-spacing: .2em; text-align: center; }
 .box-reveal { z-index: 1; width: min(75%,300px); max-height: min(48svh,390px); object-fit: contain; filter: drop-shadow(0 20px 35px rgba(0,0,0,.55)); animation: box-pop 1.15s cubic-bezier(.2,.8,.2,1) both; }
+.box-reveal.is-exiting { animation: box-exit .4s ease forwards; }
 .card-perspective { z-index: 2; width: min(66vw,270px); max-width: 270px; aspect-ratio: 288 / 406; perspective: 1200px; animation: card-rise .7s ease both; }
 .card-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.2,.75,.2,1); }
 .card-flipper.is-flipped { transform: rotateY(180deg); }
@@ -113,6 +114,7 @@ body.modal-open { overflow: hidden; }
 
 @keyframes pack-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
 @keyframes box-pop { 0% { opacity: 0; transform: scale(.35) rotate(-18deg); } 65% { opacity: 1; transform: scale(1.12) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes box-exit { to { opacity: 0; transform: scale(1.35) rotate(10deg); } }
 @keyframes card-rise { from { opacity: 0; transform: translateY(60px) scale(.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
