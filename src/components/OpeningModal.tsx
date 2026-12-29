@@ -4,9 +4,10 @@ import { BOX_IMAGE, CARD_BACK_IMAGE, type StarCard } from '../data/cards'
 interface OpeningModalProps {
   card: StarCard
   onClose: () => void
+  onCollected: (card: StarCard) => void
 }
 
-export function OpeningModal({ card, onClose }: OpeningModalProps) {
+export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) {
   const [phase, setPhase] = useState<'box' | 'card' | 'result'>('box')
   const [flipped, setFlipped] = useState(false)
   const [shareLabel, setShareLabel] = useState('分享这份星愿')
@@ -14,13 +15,13 @@ export function OpeningModal({ card, onClose }: OpeningModalProps) {
   useEffect(() => {
     const cardTimer = window.setTimeout(() => setPhase('card'), 1450)
     const flipTimer = window.setTimeout(() => setFlipped(true), 2300)
-    const resultTimer = window.setTimeout(() => setPhase('result'), 3150)
+    const resultTimer = window.setTimeout(() => { setPhase('result'); onCollected(card) }, 3150)
     return () => {
       window.clearTimeout(cardTimer)
       window.clearTimeout(flipTimer)
       window.clearTimeout(resultTimer)
     }
-  }, [card])
+  }, [card, onCollected])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
