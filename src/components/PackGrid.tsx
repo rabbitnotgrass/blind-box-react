@@ -1,3 +1,4 @@
+
 import { BOX_IMAGE } from '../data/cards'
 
 interface PackGridProps {
@@ -17,6 +18,15 @@ export function PackGrid({ onOpen }: PackGridProps) {
         >
           <span className="pack-art">
             <img src={BOX_IMAGE} alt="" loading="lazy" />
+
+            <span
+              className="pack-foil"
+              aria-hidden="true"
+              style={{
+                maskImage: `url("${BOX_IMAGE}")`,
+                WebkitMaskImage: `url("${BOX_IMAGE}")`,
+              }}
+            />
           </span>
         </button>
       ))}
