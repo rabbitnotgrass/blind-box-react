@@ -7,31 +7,47 @@ interface CollectionPanelProps {
   onShowProbability: () => void
 }
 
-const rarityLabels = ['S', 'R', 'R', 'A', 'R', 'A']
+const rarityLabels: Record<StarCard['rarity'], string> = {
+  SSS: 'SSS',
+  SSR: 'SSR',
+  SR: 'SR',
+  R: 'R',
+}
 
 export function CollectionPanel({ cards, total, onShowProbability }: CollectionPanelProps) {
   const collectedIds = new Set(cards.map((card) => card.id))
+
   return (
     <section className="collection-panel" id="collection-panel" aria-label="我的星愿图鉴">
       <div className="collection-heading">
         <span className="collection-count">已收集 {cards.length} / {total}</span>
-        <button className="probability-link" type="button" onClick={onShowProbability}>升星与概率 <span aria-hidden="true">›</span></button>
+        <button className="probability-link" type="button" onClick={onShowProbability}>
+          升星与概率 <span aria-hidden="true">›</span>
+        </button>
       </div>
       <div className="collection-list">
-        {STAR_CARDS.map((card, index) => {
+        {STAR_CARDS.map((card) => {
           const isCollected = collectedIds.has(card.id)
+          const isHiddenCard = card.rarity === 'SSS'
+
           return (
-            <div className={`collection-thumb ${isCollected ? 'is-collected' : ''}`} key={card.id} title={card.name}>
-              <img src={card.image} alt={isCollected ? card.name : '未收集角色'} loading="lazy" />
-              <span className={`rarity-badge rarity-${rarityLabels[index].toLowerCase()}`}>{rarityLabels[index]}</span>
+            <div
+              className={`collection-thumb ${isCollected ? 'is-collected' : ''} ${isHiddenCard && !isCollected ? 'hidden-thumb' : ''}`}
+              key={card.id}
+              title={isCollected ? card.name : isHiddenCard ? '隐藏款' : card.name}
+            >
+              <img
+                src={isHiddenCard && !isCollected ? CARD_BACK_IMAGE : card.image}
+                alt={isCollected ? card.name : isHiddenCard ? '隐藏款，尚未收集' : '未收集角色'}
+                loading="lazy"
+              />
+              <span className={`rarity-badge rarity-${card.rarity.toLowerCase()}`}>
+                {rarityLabels[card.rarity]}
+              </span>
+              {isHiddenCard && !isCollected && <span className="hidden-label">隐藏</span>}
             </div>
           )
         })}
-        <div className="collection-thumb hidden-thumb" title="隐藏款">
-          <img src={CARD_BACK_IMAGE} alt="隐藏款剪影" loading="lazy" />
-          <span className="rarity-badge rarity-hidden">SSS</span>
-          <span className="hidden-label">隐藏</span>
-        </div>
       </div>
     </section>
   )
