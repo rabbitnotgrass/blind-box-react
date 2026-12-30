@@ -54,7 +54,7 @@ export function SeriesPickerSheet({ onClose, onSelect }: SeriesPickerSheetProps)
 
         <div className="grid grid-cols-3 gap-x-[10px] gap-y-[13px] min-[700px]:gap-[15px] max-[360px]:gap-x-[7px] max-[360px]:gap-y-[10px]">
           {series.map((item, index) => {
-            const image = item.available ? BOX_IMAGE : STAR_CARDS[index % STAR_CARDS.length].image
+            const image =  BOX_IMAGE
             const artBackgrounds = [
               'bg-[radial-gradient(ellipse_at_50%_35%,rgba(245,192,224,0.28),transparent_70%),linear-gradient(145deg,#68405e,#302746)]',
               'bg-[linear-gradient(145deg,#3e345b,#211d3c)]',
