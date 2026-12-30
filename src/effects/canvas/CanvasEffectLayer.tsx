@@ -4,17 +4,18 @@ import { DEFAULT_OPENING_EFFECTS } from './presets'
 
 interface CanvasEffectLayerProps {
   active: boolean
+  layer: 'behind' | 'front'
   effects?: CanvasEffectRequest[]
 }
 
 export function CanvasEffectLayer({
   active,
+  layer,
   effects = DEFAULT_OPENING_EFFECTS,
 }: CanvasEffectLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<CanvasEffectEngine | null>(null)
 
-  // Canvas 生命周期：创建画布、适配尺寸、启动并清理 RAF。
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
@@ -45,7 +46,6 @@ export function CanvasEffectLayer({
       ? new ResizeObserver(resize)
       : null
     observer?.observe(canvas)
-
     raf = window.requestAnimationFrame(render)
 
     return () => {
@@ -57,11 +57,13 @@ export function CanvasEffectLayer({
     }
   }, [])
 
-  // 播放控制：active 从 false 变为 true 时播放一组效果。
   useEffect(() => {
-    if (active) engineRef.current?.play(effects)
-    else engineRef.current?.clear()
-  }, [active, effects])
+    if (active) {
+      engineRef.current?.play(effects.filter((effect) => (effect.layer ?? 'front') === layer))
+    } else {
+      engineRef.current?.clear()
+    }
+  }, [active, effects, layer])
 
-  return <canvas ref={canvasRef} className="canvas-effect-layer" aria-hidden="true" />
+  return <canvas ref={canvasRef} className={`canvas-effect-layer canvas-effect-layer--${layer}`} aria-hidden="true" />
 }
