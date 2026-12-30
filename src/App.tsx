@@ -3,6 +3,7 @@ import { CollectionPanel } from './components/CollectionPanel'
 import { OpeningModal } from './components/OpeningModal'
 import { PackGrid } from './components/PackGrid'
 import { STAR_CARDS, type StarCard, BOX_IMAGE } from './data/cards'
+import { playSound } from './utils/sound'
 import './App.css'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
   const totalCards = 7
 
   const openPack = useCallback((_packNumber: number) => {
+    playSound('open')
     const card = STAR_CARDS[Math.floor(Math.random() * STAR_CARDS.length)]
     setActiveCard(card)
   }, [])
