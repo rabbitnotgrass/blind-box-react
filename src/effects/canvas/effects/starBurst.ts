@@ -14,9 +14,10 @@ export const starBurstEffect: CanvasEffectDefinition = {
       const size = (2.5 + (i % 3)) * (1 - progress * 0.5)
 
       ctx.globalAlpha = fade
-      ctx.fillStyle = i % 2 === 0 ? '#fff2bd' : '#9ceaff'
+      const color = i % 2 === 0 ? '#fff2bd' : '#9ceaff'
+      ctx.fillStyle = color
       ctx.shadowBlur = 12
-      ctx.shadowColor = ctx.fillStyle
+      ctx.shadowColor = color
       ctx.beginPath()
       ctx.arc(x, y, size, 0, Math.PI * 2)
       ctx.fill()
