@@ -1,71 +1,49 @@
 type SoundType = 'click' | 'open' | 'reveal'
 
-let audioContext: AudioContext | null = null
+/**
+ * 将自己的音频文件放到 public/sounds/，并保持以下文件名：
+ * click.mp3、open.mp3、reveal.mp3。
+ * 如果暂时没有对应文件，播放时会静默跳过，不影响盲盒交互。
+ */
+const SOUND_FILES: Record<SoundType, string> = {
+  click: '/sounds/click.mp3',
+  open: '/sounds/open.mp3',
+  reveal: '/sounds/reveal.mp3',
+}
 
-function getAudioContext() {
-  if (typeof window === 'undefined') return null
-  const AudioContextConstructor = window.AudioContext
-  if (!AudioContextConstructor) return null
+const audioCache = new Map<SoundType, HTMLAudioElement>()
 
-  if (!audioContext) audioContext = new AudioContextConstructor()
-  if (audioContext.state === 'suspended') {
-    void audioContext.resume().catch(() => undefined)
+function getAudio(type: SoundType): HTMLAudioElement | null {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null
+
+  let audio = audioCache.get(type)
+  if (!audio) {
+    audio = new Audio(SOUND_FILES[type])
+    audio.preload = 'auto'
+    audioCache.set(type, audio)
   }
-  return audioContext
+
+  return audio
 }
 
-function playTone(
-  context: AudioContext,
-  frequency: number,
-  startAt: number,
-  duration: number,
-  volume: number,
-  type: OscillatorType = 'sine',
-  endFrequency = frequency,
-) {
-  const oscillator = context.createOscillator()
-  const gain = context.createGain()
-  oscillator.type = type
-  oscillator.frequency.setValueAtTime(frequency, startAt)
-  oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), startAt + duration)
-
-  gain.gain.setValueAtTime(0.0001, startAt)
-  gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015)
-  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration)
-
-  oscillator.connect(gain)
-  gain.connect(context.destination)
-  oscillator.start(startAt)
-  oscillator.stop(startAt + duration + 0.03)
-}
-
-function playClick(context: AudioContext, now: number) {
-  playTone(context, 880, now, 0.16, 0.12, 'sine', 1320)
-  playTone(context, 1320, now + 0.025, 0.2, 0.045, 'sine', 1760)
-}
-
-function playOpen(context: AudioContext, now: number) {
-  playTone(context, 180, now, 0.72, 0.11, 'sine', 520)
-  playTone(context, 360, now + 0.12, 0.82, 0.055, 'triangle', 920)
-  playTone(context, 720, now + 0.48, 0.42, 0.035, 'sine', 1080)
-}
-
-function playReveal(context: AudioContext, now: number) {
-  playTone(context, 1046.5, now, 0.72, 0.11, 'sine', 1568)
-  playTone(context, 1318.5, now + 0.08, 0.78, 0.085, 'sine', 1976)
-  playTone(context, 1760, now + 0.2, 0.9, 0.055, 'triangle', 2093)
-}
-
-export function playSound(type: SoundType) {
+/** 播放指定音效；同一音效再次触发时从头播放。 */
+export function playSound(type: SoundType, volume = 0.7) {
   try {
-    const context = getAudioContext()
-    if (!context) return
-    const now = context.currentTime + 0.02
+    const audio = getAudio(type)
+    if (!audio) return
 
-    if (type === 'click') playClick(context, now)
-    if (type === 'open') playOpen(context, now)
-    if (type === 'reveal') playReveal(context, now)
-  } catch {
-    // 音频不可用时不影响盲盒交互和动画。
+    audio.pause()
+    audio.currentTime = 0
+    audio.volume = Math.max(0, Math.min(1, volume))
+
+    const playPromise = audio.play()
+    if (playPromise) {
+      void playPromise.catch((error: unknown) => {
+        // 音频文件尚未放入 public/sounds，或浏览器阻止播放时，不影响主流程。
+        console.warn(`音效播放失败（${type}）：`, error)
+      })
+    }
+  } catch (error) {
+    console.warn(`音效初始化失败（${type}）：`, error)
   }
 }
