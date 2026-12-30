@@ -24,7 +24,6 @@ export function CanvasEffectLayer({ active, effects = DEFAULT_EFFECTS }: CanvasE
 
     const engine = new CanvasEffectEngine()
     engineRef.current = engine
-    let frame = 0
     let raf = 0
 
     const resize = () => {
