@@ -14,7 +14,7 @@ function App() {
   const totalCards = 7
 
   const openPack = useCallback((_packNumber: number) => {
-    playSound('open')
+    // playSound('open')
     const card = STAR_CARDS[Math.floor(Math.random() * STAR_CARDS.length)]
     setActiveCard(card)
   }, [])

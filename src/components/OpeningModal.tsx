@@ -16,7 +16,7 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
   useEffect(() => {
     const cardTimer = window.setTimeout(() => setPhase('card'), 1450)
     const flipTimer = window.setTimeout(() => {
-      playSound('reveal')
+      // playSound('reveal')
       setFlipped(true)
     }, 2300)
     const resultTimer = window.setTimeout(() => { setPhase('result'); onCollected(card) }, 3150)
