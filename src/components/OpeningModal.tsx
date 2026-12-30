@@ -57,7 +57,8 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
       <section className="opening-stage" role="dialog" aria-modal="true" aria-label="盲盒开启结果">
         <button className="modal-close" onClick={onClose} aria-label="关闭">×</button>
         <div className="stage-glow" />
-        <CanvasEffectLayer active={phase !== 'box'} />
+        <CanvasEffectLayer active={phase !== 'box'} layer="behind" />
+        <CanvasEffectLayer active={phase !== 'box'} layer="front" />
         <div className="opening-label">
           {phase === 'result' ? `✦ ${card.rarity} · 星愿已降临 ✦` : phase === 'card' ? '✧ 命运为你翻开这一页 ✧' : '✦ 星愿正在降临 ✦'}
         </div>
