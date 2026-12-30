@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { CollectionPanel } from './components/CollectionPanel'
 import { OpeningModal } from './components/OpeningModal'
 import { PackGrid } from './components/PackGrid'
+import { SeriesPickerSheet } from './components/SeriesPickerSheet'
 import { STAR_CARDS, type StarCard, BOX_IMAGE } from './data/cards'
 import { playSound } from './utils/sound'
 import './App.css'
@@ -10,11 +11,10 @@ function App() {
   const [inventory, setInventory] = useState<StarCard[]>([])
   const [activeCard, setActiveCard] = useState<StarCard | null>(null)
   const [showProbability, setShowProbability] = useState(false)
-  const [notice, setNotice] = useState('')
+  const [showSeriesPicker, setShowSeriesPicker] = useState(false)
   const totalCards = 7
 
   const openPack = useCallback((_packNumber: number) => {
-    // playSound('open')
     const card = STAR_CARDS[Math.floor(Math.random() * STAR_CARDS.length)]
     setActiveCard(card)
   }, [])
@@ -23,11 +23,6 @@ function App() {
   const collectCard = useCallback((card: StarCard) => {
     setInventory((current) => current.some((item) => item.id === card.id) ? current : [card, ...current])
   }, [])
-
-  const showSeriesNotice = () => {
-    setNotice('当前展示的是「花境精灵」系列')
-    window.setTimeout(() => setNotice(''), 2200)
-  }
 
   const scrollToCollection = () => {
     document.getElementById('collection-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -47,7 +42,7 @@ function App() {
               <img src={BOX_IMAGE} alt="" />
               <strong>花境精灵</strong>
             </div>
-            <button className="series-switch" type="button" onClick={showSeriesNotice}>
+            <button className="series-switch" type="button" onClick={() => setShowSeriesPicker(true)}>
               <span aria-hidden="true">▣</span> 换系列
             </button>
           </div>
@@ -59,11 +54,15 @@ function App() {
         </section>
 
         <CollectionPanel cards={inventory} total={totalCards} onShowProbability={() => setShowProbability(true)} />
-
         <p className="collection-caption">6 款常规 · 1 款隐藏</p>
       </div>
 
-      {notice && <div className="astra-toast" role="status">{notice}</div>}
+      {showSeriesPicker && (
+        <SeriesPickerSheet
+          onClose={() => setShowSeriesPicker(false)}
+          onSelect={() => setShowSeriesPicker(false)}
+        />
+      )}
 
       {showProbability && (
         <div className="info-backdrop" role="presentation" onMouseDown={(event) => {
