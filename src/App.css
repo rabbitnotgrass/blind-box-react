@@ -335,16 +335,17 @@
 }
 
 
-/* Canvas effects: keep the FX above the card, but below modal controls and copy. */
+/* Two Canvas planes let light effects pass behind and in front of the card. */
 .canvas-effect-layer{
   position:absolute;
-  z-index:3;
   inset:0;
   width:100%;
   height:100%;
   overflow:visible;
   pointer-events:none;
 }
+.canvas-effect-layer--behind{z-index:1}
+.canvas-effect-layer--front{z-index:3}
 .revealed-box,.reveal-card{position:relative;z-index:2}
 .opening-label,.opening-hint,.result-copy{position:relative;z-index:4}
 .modal-close{z-index:5}
