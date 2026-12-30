@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BOX_IMAGE, CARD_BACK_IMAGE, type StarCard } from '../data/cards'
+import { playSound } from '../utils/sound'
 
 interface OpeningModalProps {
   card: StarCard
@@ -14,7 +15,10 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
 
   useEffect(() => {
     const cardTimer = window.setTimeout(() => setPhase('card'), 1450)
-    const flipTimer = window.setTimeout(() => setFlipped(true), 2300)
+    const flipTimer = window.setTimeout(() => {
+      playSound('reveal')
+      setFlipped(true)
+    }, 2300)
     const resultTimer = window.setTimeout(() => { setPhase('result'); onCollected(card) }, 3150)
     return () => {
       window.clearTimeout(cardTimer)
