@@ -1,4 +1,4 @@
-
+import { playSound } from '../utils/sound'
 import { BOX_IMAGE } from '../data/cards'
 
 interface PackGridProps {
@@ -13,7 +13,10 @@ export function PackGrid({ onOpen }: PackGridProps) {
           className="pack-button"
           key={index}
           type="button"
-          onClick={() => onOpen(index + 1)}
+          onClick={() => {
+            playSound('click')
+            onOpen(index + 1)
+          }}
           aria-label={`开启第 ${index + 1} 个花境精灵盲盒`}
         >
           <span className="pack-art">
