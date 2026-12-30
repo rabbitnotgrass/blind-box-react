@@ -22,15 +22,61 @@
 .pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 10px;width:min(100%,360px);margin:0 auto}
 .pack-button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:135px;padding:0;border:0;background:transparent;cursor:pointer}
 
-/* 盲盒图片容器 */
+/* 盲盒图片容器：保留上下浮动，增加独立旋转动画 */
 .pack-art{
   position:relative;
   display:block;
   width:min(100%,108px);
   aspect-ratio:.73;
   overflow:visible;
-  animation:packFloat 3.2s ease-in-out infinite;
+  animation:
+    packFloat 3.2s ease-in-out infinite,
+    packRotate var(--rotate-duration,5s) ease-in-out var(--rotate-delay,0s) infinite alternate;
+  transform-origin:center center;
   transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+
+/* 六个盲盒分别设置旋转角度、速度和动画相位 */
+.pack-button:nth-child(1) .pack-art{
+  --rotate-from:-8deg;
+  --rotate-to:8deg;
+  --rotate-duration:4.5s;
+  --rotate-delay:-1s;
+}
+
+.pack-button:nth-child(2) .pack-art{
+  --rotate-from:-5deg;
+  --rotate-to:9deg;
+  --rotate-duration:5.8s;
+  --rotate-delay:-3s;
+}
+
+.pack-button:nth-child(3) .pack-art{
+  --rotate-from:-9deg;
+  --rotate-to:4deg;
+  --rotate-duration:3.8s;
+  --rotate-delay:-2s;
+}
+
+.pack-button:nth-child(4) .pack-art{
+  --rotate-from:-3deg;
+  --rotate-to:10deg;
+  --rotate-duration:6.2s;
+  --rotate-delay:-4s;
+}
+
+.pack-button:nth-child(5) .pack-art{
+  --rotate-from:-10deg;
+  --rotate-to:6deg;
+  --rotate-duration:4.2s;
+  --rotate-delay:-1.8s;
+}
+
+.pack-button:nth-child(6) .pack-art{
+  --rotate-from:-4deg;
+  --rotate-to:8deg;
+  --rotate-duration:5.2s;
+  --rotate-delay:-3.5s;
 }
 
 /* 盲盒原图 */
@@ -52,14 +98,14 @@
   inset:0;
   pointer-events:none;
 
-background: linear-gradient(
-  115deg,
-  transparent 38%,
-  rgba(255,255,255,.08) 43%,
-  rgba(255,255,255,.65) 45%,
-  rgba(255,255,255,.15) 47%,
-  transparent 50%
-);
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255,255,255,.08) 43%,
+    rgba(255,255,255,.65) 45%,
+    rgba(255,255,255,.15) 47%,
+    transparent 50%
+  );
 
   background-size:250% 100%;
   background-position:120% 0;
@@ -115,6 +161,16 @@ background: linear-gradient(
 @keyframes packFloat{
   0%,100%{translate:0 0}
   50%{translate:0 -6px}
+}
+
+/* 盲盒独立旋转：在各自角度范围内往复摆动 */
+@keyframes packRotate{
+  from{
+    rotate:var(--rotate-from);
+  }
+  to{
+    rotate:var(--rotate-to);
+  }
 }
 
 .collection-panel{width:100%;margin:clamp(66px,10.8vh,92px) auto 0}
