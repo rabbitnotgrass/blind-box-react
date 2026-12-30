@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BOX_IMAGE, CARD_BACK_IMAGE, type StarCard } from '../data/cards'
-import { playSound } from '../utils/sound'
+import { CanvasEffectLayer } from '../effects/canvas/CanvasEffectLayer'
 
 interface OpeningModalProps {
   card: StarCard
@@ -15,11 +15,11 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
 
   useEffect(() => {
     const cardTimer = window.setTimeout(() => setPhase('card'), 1450)
-    const flipTimer = window.setTimeout(() => {
-      // playSound('reveal')
-      setFlipped(true)
-    }, 2300)
-    const resultTimer = window.setTimeout(() => { setPhase('result'); onCollected(card) }, 3150)
+    const flipTimer = window.setTimeout(() => setFlipped(true), 2300)
+    const resultTimer = window.setTimeout(() => {
+      setPhase('result')
+      onCollected(card)
+    }, 3150)
     return () => {
       window.clearTimeout(cardTimer)
       window.clearTimeout(flipTimer)
@@ -57,6 +57,7 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
       <section className="opening-stage" role="dialog" aria-modal="true" aria-label="盲盒开启结果">
         <button className="modal-close" onClick={onClose} aria-label="关闭">×</button>
         <div className="stage-glow" />
+        <CanvasEffectLayer active={phase !== 'box'} />
         <div className="opening-label">
           {phase === 'result' ? `✦ ${card.rarity} · 星愿已降临 ✦` : phase === 'card' ? '✧ 命运为你翻开这一页 ✧' : '✦ 星愿正在降临 ✦'}
         </div>
