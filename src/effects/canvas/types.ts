@@ -8,6 +8,7 @@ export type CanvasEffectType =
 export interface CanvasEffectRequest {
   type: CanvasEffectType
   delay?: number
+  layer?: 'behind' | 'front'
 }
 
 export interface CanvasEffectFrame {
