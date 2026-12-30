@@ -350,38 +350,5 @@
 .opening-label,.opening-hint,.result-copy{position:relative;z-index:4}
 .modal-close{z-index:5}
 
-/* Series picker bottom sheet */
-.series-sheet-backdrop{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,5,20,.68);backdrop-filter:blur(7px);animation:seriesBackdropIn .22s ease both}
-.series-sheet{position:relative;width:min(100%,560px);max-height:min(88svh,850px);overflow-y:auto;padding:12px 20px calc(22px + env(safe-area-inset-bottom));border:1px solid rgba(255,222,160,.24);border-bottom:0;border-radius:25px 25px 0 0;background:linear-gradient(155deg,#4a254c 0%,#302044 55%,#211b3c 100%);box-shadow:0 -18px 65px rgba(8,3,22,.42);color:#fff2d4;animation:seriesSheetUp .34s cubic-bezier(.2,.8,.2,1) both}
-.series-sheet-handle{width:38px;height:4px;margin:0 auto 19px;border-radius:9px;background:rgba(255,239,208,.38)}
-.series-sheet-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.series-sheet-kicker{color:#eacb8c;font-size:9px;letter-spacing:.24em}
-.series-sheet-heading h2{margin:5px 0 4px;font-size:22px;letter-spacing:.04em}
-.series-sheet-heading p{margin:0;color:#c9bfd8;font-size:12px}
-.series-sheet-close{flex:0 0 34px;width:34px;height:34px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0b;color:#fff0d3;font-size:24px;line-height:1;cursor:pointer}
-.series-sheet-progress{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;padding:10px 13px;border:1px solid #e8c77b2b;border-radius:10px;background:#ffffff08;color:#d9cde2;font-size:12px}
-.series-sheet-progress strong{color:#ffe3a1;font-size:14px}
-.series-sheet-progress i{padding:0 3px;color:#9c8ba9;font-style:normal}
-.series-sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px}
-.series-card{min-width:0;padding:0;overflow:hidden;border:1px solid rgba(235,208,156,.19);border-radius:11px;background:rgba(255,255,255,.055);color:inherit;text-align:left;cursor:pointer}
-.series-card.is-current{border-color:#f3d28b;box-shadow:0 0 0 1px rgba(255,220,153,.12),0 5px 18px rgba(8,3,20,.18)}
-.series-card.is-locked{opacity:.78;cursor:not-allowed}
-.series-card-art{position:relative;display:grid;place-items:center;height:clamp(92px,25vw,132px);overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(245,192,224,.28),transparent 70%),linear-gradient(145deg,#68405e,#302746)}
-.series-card-art-1{background:linear-gradient(145deg,#3e345b,#211d3c)}
-.series-card-art-2{background:linear-gradient(145deg,#71513d,#32233d)}
-.series-card-art-3{background:linear-gradient(145deg,#3b5270,#28213f)}
-.series-card-art-4{background:linear-gradient(145deg,#4b4777,#28203f)}
-.series-card-art-5{background:linear-gradient(145deg,#49605e,#27213d)}
-.series-card-art-6{background:linear-gradient(145deg,#4b4d72,#28203f)}
-.series-card-art-7{background:linear-gradient(145deg,#7a4266,#382344)}
-.series-card-art img{width:100%;height:100%;padding:8px;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.32))}
-.series-card-current,.series-card-lock{position:absolute;top:7px;right:6px;padding:3px 6px;border:1px solid #ffe4a36b;border-radius:20px;background:rgba(37,25,49,.78);color:#ffe5a7;font-size:9px;white-space:nowrap}
-.series-card-lock{border-color:#ffffff24;color:#d5c9dc}
-.series-card-info{display:flex;flex-direction:column;gap:3px;padding:8px 8px 9px}
-.series-card-info strong{overflow:hidden;color:#fff0d1;font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-.series-card-info span{color:#bdb0c9;font-size:10px}
-.series-sheet-footnote{margin:15px 0 0;color:#aa9ab9;text-align:center;font-size:11px;letter-spacing:.08em}
 @keyframes seriesBackdropIn{from{opacity:0}to{opacity:1}}
 @keyframes seriesSheetUp{from{transform:translateY(35px);opacity:.75}to{transform:translateY(0);opacity:1}}
-@media(min-width:700px){.series-sheet{margin-bottom:18px;border-bottom:1px solid rgba(255,222,160,.24);border-radius:25px;padding:16px 24px 24px}.series-sheet-grid{gap:15px}.series-card-art{height:132px}}
-@media(max-width:360px){.series-sheet{padding-right:14px;padding-left:14px}.series-sheet-grid{gap:10px 7px}.series-card-info{padding:7px 6px}.series-card-info strong{font-size:11px}}
