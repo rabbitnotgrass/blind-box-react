@@ -67,13 +67,13 @@ export function SeriesPickerSheet({ onClose, onSelect }: SeriesPickerSheetProps)
             ]
             return (
               <button
-                className={`min-w-0 overflow-hidden rounded-[11px] border border-[rgba(235,208,156,0.19)] bg-white/[0.055] p-0 text-left text-inherit transition-[border-color,box-shadow,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8d88b] ${item.available ? 'border-[#f3d28b] shadow-[0_0_0_1px_rgba(255,220,153,0.12),0_5px_18px_rgba(8,3,20,0.18)] hover:-translate-y-0.5' : 'cursor-not-allowed opacity-[0.78]'}`}
+                className={`${artBackgrounds[index]} min-w-0 overflow-hidden rounded-[11px] border border-[rgba(235,208,156,0.19)] bg-white/[0.055] p-0 text-left text-inherit transition-[border-color,box-shadow,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8d88b] ${item.available ? 'border-[#f3d28b] shadow-[0_0_0_1px_rgba(255,220,153,0.12),0_5px_18px_rgba(8,3,20,0.18)] hover:-translate-y-0.5' : 'cursor-not-allowed opacity-[0.78]'}`}
                 type="button"
                 key={item.name}
                 disabled={!item.available}
                 onClick={onSelect}
               >
-                <div className={`relative grid h-[clamp(92px,25vw,132px)] place-items-center overflow-hidden min-[700px]:h-[132px] ${artBackgrounds[index]}`}>
+                <div className={`relative grid  place-items-center overflow-hidden min-[700px]:h-[132px] `}>
                   <img
                     className="h-full w-full object-contain p-2 drop-shadow-[0_5px_8px_rgba(0,0,0,0.32)]"
                     src={image}
