@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties, type PointerEvent } from 'react'
+import exampleFrame from '../assets/frames/example.png'
 import type { CardEngineConfig, CardImageLayer, CardRendererProps } from './types'
 import './card-engine.css'
 
@@ -70,7 +71,12 @@ export function CardRenderer({
       <div className="card-engine__plane">
         {sortedLayers.map((layer) => (
           <div className="card-engine__layer" key={layer.id} style={layerStyle(layer, pointer, interactive)}>
-            <img src={layer.src} alt={layer.alt ?? ''} draggable={false} />
+            <img
+              src={layer.src}
+              alt={layer.alt ?? ''}
+              draggable={false}
+              style={{ objectFit: layer.fit ?? 'cover' }}
+            />
           </div>
         ))}
         {foil && <div className="card-engine__foil" style={{ opacity: foil.opacity ?? 0.42 }} aria-hidden="true" />}
@@ -85,15 +91,26 @@ export function createSingleImageCardConfig(id: string, src: string, rarity: str
   return {
     id,
     aspectRatio: '288 / 406',
-    layers: [{
-      id: 'artwork',
-      name: '卡片主体',
-      type: 'image',
-      src,
-      alt: id,
-      zIndex: 1,
-      effects: [{ type: 'parallax', intensity: 0.45 }, ...(isSpecial ? [{ type: 'glow' as const, intensity: 0.28, color: '#bdeaff' }] : [])],
-    }],
+    layers: [
+      {
+        id: 'artwork',
+        name: '卡片主体',
+        type: 'image',
+        src,
+        alt: id,
+        zIndex: 1,
+        effects: [{ type: 'parallax', intensity: 0.45 }, ...(isSpecial ? [{ type: 'glow' as const, intensity: 0.28, color: '#bdeaff' }] : [])],
+      },
+      {
+        id: 'card-frame',
+        name: '金色装饰边框',
+        type: 'image',
+        src: exampleFrame,
+        zIndex: 10,
+        fit: 'fill',
+        effects: [{ type: 'glow', intensity: 0.2, color: '#f6cf75' }],
+      },
+    ],
     effects: isSpecial ? [{ id: 'foil', type: 'holographic', enabled: true, opacity: rarity === 'SSS' ? 0.42 : 0.2 }] : [],
   }
 }
