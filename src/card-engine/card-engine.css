@@ -41,8 +41,7 @@
     radial-gradient(ellipse at 50% 50%, #ffffff30, transparent 65%);
   background-size: 220% 220%;
   mix-blend-mode: screen;
-  transform: translate3d(calc(var(--card-rotate-y, 0deg) * 1.5), calc(var(--card-rotate-x, 0deg) * -1.5), 1px);
-  animation: card-engine-foil 7s ease-in-out infinite;
+  animation: none;
 }
 .card-engine__edge {
   position: absolute;
@@ -54,6 +53,7 @@
   background: linear-gradient(135deg, #fff5, transparent 22%, transparent 72%, #fff3);
   mix-blend-mode: screen;
 }
+.card-engine--autoplay .card-engine__foil { animation: card-engine-foil 7s ease-in-out infinite; }
 .card-engine--low .card-engine__foil { animation: none; opacity: .2; }
 .card-engine--low .card-engine__layer { will-change: auto; }
 .card-engine--interactive .card-engine__plane { transition: transform 180ms ease-out; }
