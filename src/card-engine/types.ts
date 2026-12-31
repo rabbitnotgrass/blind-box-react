@@ -11,6 +11,7 @@ export interface CardImageLayer {
   zIndex: number
   visible?: boolean
   opacity?: number
+  fit?: 'cover' | 'contain' | 'fill'
   effects?: CardLayerEffect[]
 }
 
