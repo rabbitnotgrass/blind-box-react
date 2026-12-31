@@ -38,7 +38,7 @@ export function CardRenderer({
     () => [...config.layers].filter((layer) => layer.visible !== false).sort((a, b) => a.zIndex - b.zIndex),
     [config.layers],
   )
-  const hasFoil = config.effects?.some((effect) => effect.type === 'holographic' && effect.enabled !== false)
+  const foil = config.effects?.find((effect) => effect.type === 'holographic' && effect.enabled !== false)
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!interactive) return
@@ -73,7 +73,7 @@ export function CardRenderer({
             <img src={layer.src} alt={layer.alt ?? ''} draggable={false} />
           </div>
         ))}
-        {hasFoil && <div className="card-engine__foil" aria-hidden="true" />}
+        {foil && <div className="card-engine__foil" style={{ opacity: foil.opacity ?? 0.42 }} aria-hidden="true" />}
         <div className="card-engine__edge" aria-hidden="true" />
       </div>
     </div>
