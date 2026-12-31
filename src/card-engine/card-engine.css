@@ -1,0 +1,67 @@
+.card-engine {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--card-ratio, 5 / 7);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  contain: layout paint;
+}
+.card-engine__plane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  transform: rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 260ms ease-out;
+  box-shadow: 0 0 28px #ffd38035, 0 18px 45px #0007;
+}
+.card-engine__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 180ms ease-out, filter 240ms ease;
+  will-change: transform;
+}
+.card-engine__layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.card-engine__foil {
+  position: absolute;
+  z-index: 20;
+  inset: -30%;
+  pointer-events: none;
+  opacity: .42;
+  background:
+    linear-gradient(115deg, transparent 28%, #ffffff08 38%, #fff9 45%, #b8e8ff55 49%, #f5b8e855 53%, transparent 63%),
+    radial-gradient(ellipse at 50% 50%, #ffffff30, transparent 65%);
+  background-size: 220% 220%;
+  mix-blend-mode: screen;
+  transform: translate3d(calc(var(--card-rotate-y, 0deg) * 1.5), calc(var(--card-rotate-x, 0deg) * -1.5), 1px);
+  animation: card-engine-foil 7s ease-in-out infinite;
+}
+.card-engine__edge {
+  position: absolute;
+  z-index: 21;
+  inset: 0;
+  border: 1px solid #fff5;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, #fff5, transparent 22%, transparent 72%, #fff3);
+  mix-blend-mode: screen;
+}
+.card-engine--low .card-engine__foil { animation: none; opacity: .2; }
+.card-engine--low .card-engine__layer { will-change: auto; }
+.card-engine--interactive .card-engine__plane { transition: transform 180ms ease-out; }
+@keyframes card-engine-foil {
+  0%, 55% { background-position: 120% 100%; }
+  100% { background-position: -20% 0%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-engine__foil { animation: none; }
+  .card-engine__plane, .card-engine__layer { transition: none; }
+}
