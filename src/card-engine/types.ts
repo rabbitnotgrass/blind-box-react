@@ -1,6 +1,5 @@
 export type CardLayerEffect =
   | { type: 'parallax'; intensity?: number }
-  | { type: 'float'; amplitude?: number; duration?: number }
   | { type: 'glow'; intensity?: number; color?: string }
 
 export interface CardImageLayer {
