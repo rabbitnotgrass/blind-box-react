@@ -3,6 +3,7 @@ import { BOX_IMAGE, CARD_BACK_IMAGE, type StarCard } from '../data/cards'
 import { CanvasEffectLayer } from '../effects/canvas/CanvasEffectLayer'
 import { playSound } from '../utils/sound'
 import { BaseModal } from './modal/BaseModal'
+import { CardRenderer, createSingleImageCardConfig } from '../card-engine'
 
 interface OpeningModalProps {
   card: StarCard
@@ -57,7 +58,7 @@ export function OpeningModal({ card, onClose, onCollected }: OpeningModalProps) 
         <div className={`reveal-card ${phase === 'result' ? 'is-visible' : ''}`}>
           <div className={`flip-inner ${flipped ? 'is-flipped' : ''}`}>
             <div className="card-face"><img src={CARD_BACK_IMAGE} alt="卡牌背面" /></div>
-            <div className="card-face card-front"><img src={card.image} alt={card.name} /></div>
+            <div className="card-face card-front"><CardRenderer config={createSingleImageCardConfig(card.id, card.image, card.rarity)} interactive autoPlay quality="high" ariaLabel={card.name} /></div>
           </div>
         </div>
       )}
